@@ -1,69 +1,79 @@
-#  Hệ thống quản lý nhân sự (Staff Manager)
+danh_sach_nhan_vien = []
+current_id = 101
 
+while True:
+    print("\n========================================")
+    print("      QUẢN LÝ NHÂN SỰ - STAFF MANAGER   ")
+    print("========================================")
+    print("1. Thêm nhân viên mới")
+    print("2. Danh sách nhân viên")
+    print("3. Xóa nhân viên khỏi hệ thống")
+    print("4. Thoát chương trình")
+    print("========================================")
+    
+    lua_chon = input("Nhập lựa chọn của bạn (1-4): ").strip()
+    
+    if lua_chon == "1":
+        print("\n--- THÊM NHÂN VIÊN MỚI ---")
+        
+        while True:
+            name = input("Nhập tên nhân viên: ").strip()
+            if name != "":
+                break
+            print("Lỗi: Tên nhân viên không được để trống. Vui lòng nhập lại!")
+            
+        while True:
+            try:
+                salary = float(input("Nhập mức lương: "))
+                if salary > 0:
+                    break
+                else:
+                    print("Lỗi: Mức lương phải là số dương (> 0). Vui lòng nhập lại!")
+            except ValueError:
+                print("Lỗi: Mức lương phải là một số thực hợp lệ. Vui lòng nhập lại!")
+        
+        nhan_vien_moi = {
+            'id': current_id,
+            'name': name,
+            'salary': salary
+        }
+        danh_sach_nhan_vien.append(nhan_vien_moi)
+        print(f"-> Thêm nhân viên thành công! ID: {current_id}")
+        current_id += 1
 
-print ("==========================================")
+    elif lua_chon == "2":
+        print("\n--- DANH SÁCH NHÂN VIÊN ---")
+        if not danh_sach_nhan_vien:
+            print("Chưa có dữ liệu nhân sự!")
+        else:
+            print(f"{'ID':<10} | {'TÊN NHÂN VIÊN':<20} | {'MỨC LƯƠNG':<10}")
+            print("-" * 50)
+            for nv in danh_sach_nhan_vien:
+                print(f"{nv['id']:<10} | {nv['name']:<20} | {nv['salary']:<10}")
 
-print (" QUẢN LÝ NHÂN SỰ -STAFF MANAGER")
-print ("==========================================")
+    elif lua_chon == "3":
+        print("\n--- XÓA NHÂN VIÊN KHỎI HỆ THỐNG ---")
+        try:
+            id_xoa = int(input("Nhập ID nhân viên cần xóa: "))
+        except ValueError:
+            print("Lỗi: ID phải là một số nguyên!")
+            continue
+            
+        nhan_vien_can_xoa = None
+        for nv in danh_sach_nhan_vien:
+            if nv['id'] == id_xoa:
+                nhan_vien_can_xoa = nv
+                break
+        
+        if nhan_vien_can_xoa:
+            danh_sach_nhan_vien.remove(nhan_vien_can_xoa)
+            print(f"-> Đã xóa nhân viên ID [{id_xoa}] thành công!")
+        else:
+            print("Không tìm thấy nhân viên để xóa!")
 
-while True :
-    print ("=====================================")
-    print ("1. Thêm nhân viên mới" )
-    print ("2. Danh sách nhân viên")
-    print ("3. Xóa nhân viên khỏi hệ thống")
-    print ("4. Thoát chương trình")
-    
-    print ("=============================================")
-    
-    choice = input("Nhập lưa chọn của bạn từ (1-4): ").strip()
-    
-    
-    # Chức năng 1 : Thêm nhân viên mới 
-    
- # Id tự động tăng dần bắt đầu từ 101 mỗi nhân viên 
-    employee_id =101
-    print ("Mã nhân viên tự động :",employee_id)
-    # Tên nhân viên không được bỏ trống 
-    name = input("Tên nhân viên : ").strip()
-    if name == "":
-        print (" Tên nhân viên không được bỏ trống .")
-        continue 
-
-
-    Salary = input("Nhập mức lương của nhân viên : ")
-    print ("Lương của nhân viên : ",Salary)
-    
-    if Salary > 0:
-        print ("Lương nhân viên hợp lệ")
+    elif lua_chon == "4":
+        print("\nCảm ơn bạn đã sử dụng hệ thống Staff Manager. Tạm biệt!")
+        break
+        
     else:
-        print ("Lương nhân viên khôn hợp lệ")
-    
-# 2 . Hiển thị danh sách nhân viên 
-#  Nếu List rỗng , thông báo : "chưa có dữ liệu nhân sự"
-# Nếu có dữ liệu , trình bày dưới dạng bảng 
-if Employee < 0 :
-    print ("[Thông báo ]: Chưa có dữ liệu nhân sự ")
-else :
-    print (f"{ID : < 5} | {"Tên nhân viên : <10"} | {"Mức lương : <15"}")
-print ("--------------------------------------------------------------")
-
-
-
-# Chức năng 3 : Xóa nhân viên 
-
-# Nếu tìm thấy thì xóa khỏi List và in ra thông báo : "Đã báo nhân viên ID [id] thành công !" 
-# Nếu không tồn tại : Thông báo "Không tìm thấy nhân viên để xóa "
-  
-if Employee :
-    print ("Không tìm thấy nhân viên cần xóa trong danh sách yêu cầu ")
-else :
-    Employee.pop(101)
-    print("Đã xóa thành công nhân viên ra khỏi danh sách ")
-
-elif choice =="4":
-    print ("Kết thúc chương trình . Hẹn gặp lại")
-    
-else : 
-    print ("Lưa chọn của bạn không hợp lệ . Vui lòng nhập lại nhé ")
-    
-
+        print("Lựa chọn không hợp lệ! Vui lòng nhập từ 1 đến 4.")
